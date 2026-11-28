@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5.2603002
+
+- Smooth more natural soils, rock, terracotta and ice. Coarse dirt smooths without the BoP add-on and keeps its saved slab IDs.
+
 ## 0.1.4.2603002
 
 - Spread late terrain repairs over server ticks and wait for nearby chunks when Sable is installed.
