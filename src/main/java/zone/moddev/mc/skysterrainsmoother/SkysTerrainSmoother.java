@@ -13,6 +13,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import zone.moddev.mc.skysgrassslabs.api.GrassSlabsApi;
+import zone.moddev.mc.skysterrainsmoother.content.CoarseDirtSlab;
 import zone.moddev.mc.skysterrainsmoother.config.TerrainSmootherConfig;
 import zone.moddev.mc.skysterrainsmoother.internal.BuiltInMaterials;
 import zone.moddev.mc.skysterrainsmoother.internal.MaterialCatalogue;
@@ -23,7 +24,7 @@ import zone.moddev.mc.skysterrainsmoother.internal.TerrainSmoothingFeature;
 public final class SkysTerrainSmoother {
     public static final String ID = "skysterrainsmoother";
     public static final String NAME = "Sky's Terrain Smoother";
-    public static final String VERSION = "0.1.4.120012";
+    public static final String VERSION = "0.1.5.120012";
     public static final Logger logger = LogManager.getLogger();
     public static final SmoothingEngine engine = new SmoothingEngine(MaterialCatalogue.instance());
     public static boolean enabled = true;
@@ -36,6 +37,8 @@ public final class SkysTerrainSmoother {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::complete);
         TerrainSmoothingFeature.register(FMLJavaModLoadingContext.get().getModEventBus());
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(CoarseDirtSlab::register);
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(CoarseDirtSlab::creativeTab);
         MinecraftForge.EVENT_BUS.register(engine);
         MinecraftForge.EVENT_BUS.addListener(this::beforeServer);
         MinecraftForge.EVENT_BUS.addListener(this::stopped);

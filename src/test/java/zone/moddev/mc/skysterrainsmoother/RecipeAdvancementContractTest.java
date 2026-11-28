@@ -17,8 +17,9 @@ class RecipeAdvancementContractTest {
             JsonObject entry = element.getAsJsonObject();
             String recipe = entry.get("recipe").getAsString();
             assertTrue(recipes.add(recipe), recipe);
-            assertEquals("skysterrainsmoother", entry.get("owner").getAsString());
-            String resource = "/data/skysterrainsmoother/advancements/recipes/"
+            String owner = entry.get("owner").getAsString();
+            assertEquals(recipe.split(":", 2)[0], owner);
+            String resource = "/data/" + owner + "/advancements/recipes/"
                     + recipe.split(":", 2)[1] + ".json";
             JsonObject advancement;
             try (java.io.InputStream input = getClass().getResourceAsStream(resource)) {

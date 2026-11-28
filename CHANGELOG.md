@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5.120012
+
+- Smooth more natural soils, rock, terracotta and ice. Coarse dirt smooths without the BoP add-on and keeps its saved slab IDs.
+
 ## 0.1.4.120012
 
 - Use slabs along gentle terraces while retaining steps and corners on steeper terrain.
