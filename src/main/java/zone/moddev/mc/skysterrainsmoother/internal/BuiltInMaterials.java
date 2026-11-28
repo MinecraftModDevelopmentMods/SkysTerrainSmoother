@@ -26,6 +26,15 @@ public final class BuiltInMaterials {
     public static void register() {
         vanilla("grass", Blocks.GRASS.getDefaultState(), true, ModBlocks.GRASS_SLAB.getDefaultState());
         vanilla("dirt", Blocks.DIRT.getStateFromMeta(0), false, ModBlocks.DIRT_SLAB.getDefaultState());
+        vanilla("dirt_coarse", Blocks.DIRT.getStateFromMeta(1), false, null);
+        vanilla("dirt_podzol", Blocks.DIRT.getStateFromMeta(2), false, null);
+        vanilla("dirt_mycelium", Blocks.MYCELIUM.getDefaultState(), false, null);
+        vanilla("clay", Blocks.CLAY.getDefaultState(), false, null);
+        vanilla("ice", Blocks.ICE.getDefaultState(), false, null);
+        for (net.minecraft.item.EnumDyeColor colour : net.minecraft.item.EnumDyeColor.values()) {
+            vanilla("stained_hardened_clay_" + colour.getName(),
+                    Blocks.STAINED_HARDENED_CLAY.getStateFromMeta(colour.getMetadata()), false, null);
+        }
         vanilla("stone", Blocks.STONE.getStateFromMeta(0), false, null);
         vanilla("granite", Blocks.STONE.getStateFromMeta(1), false, null);
         vanilla("diorite", Blocks.STONE.getStateFromMeta(3), false, null);
