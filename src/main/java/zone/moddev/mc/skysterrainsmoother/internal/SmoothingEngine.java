@@ -650,6 +650,11 @@ public final class SmoothingEngine {
 
     private IBlockState transitionResult(World world, Chunk owner, BlockPos support,
             TerrainMaterial material, int cardinal, int diagonal, int level, boolean cave) {
+        // Leave the ice over water intact.
+        if (owner.getBlockState(support).getBlock() == Blocks.ICE
+                && owner.getBlockState(support.down()).getMaterial().isLiquid()) {
+            return null;
+        }
         int mask = Footprint.mask(cardinal, diagonal, level);
         if (mask == 0) {
             return null;

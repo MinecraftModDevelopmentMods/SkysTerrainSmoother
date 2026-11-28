@@ -86,7 +86,7 @@ public final class TerrainMaterial {
             return MaterialGroup.OTHER;
         }
         switch (block.getPath()) {
-            case "grass": case "dirt": case "podzol": case "mycelium":
+            case "grass": case "dirt": case "podzol": case "mycelium": case "clay":
                 return MaterialGroup.SOIL;
             case "sand": case "gravel":
                 return MaterialGroup.SAND_AND_GRAVEL;

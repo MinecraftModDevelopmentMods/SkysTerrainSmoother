@@ -13,7 +13,7 @@ import net.minecraft.util.math.*;
 import net.minecraft.world.World;
 
 /** Horizontal placement only. Matching halves normalize to the original sand. */
-public final class SandSlabItem extends ItemBlock {
+public class SandSlabItem extends ItemBlock {
     public SandSlabItem(FallingSlabBlock block) {
         super(block);
         setHasSubtypes(true);
