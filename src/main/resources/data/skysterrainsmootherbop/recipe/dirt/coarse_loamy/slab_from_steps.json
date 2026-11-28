@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "skys/result/skysterrainsmootherbop/coarse_dirt_slab",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": "skysbuildingpieces:dirt_coarse_horizontal_step"
+  },
+  "result": {
+    "count": 1,
+    "id": "skysterrainsmootherbop:coarse_dirt_slab"
+  }
+}
