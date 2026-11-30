@@ -156,6 +156,16 @@ final class CaveProbe {
             }
         }
 
+        fixture(world, floor, 6);
+        IBlockState originalBelow = world.getBlockState(floor.down());
+        world.setBlockState(floor.down(), Blocks.WATER.getDefaultState(), 2);
+        world.setBlockState(floor, Blocks.ICE.getDefaultState(), 2);
+        world.setBlockState(floor.north().up(), Blocks.ICE.getDefaultState(), 2);
+        SkysTerrainSmoother.engine.smooth(world, owner, 1);
+        RuntimeProbe.require(world.isAirBlock(floor.up()), "ice over water stays untouched");
+        world.setBlockState(floor.down(), originalBelow, 2);
+        checks++;
+
         // Structure bounds and add-on vetoes apply to underground floors as well.
         MapGenStructureData data = (MapGenStructureData) world.getPerWorldStorage()
                 .getOrLoadData(MapGenStructureData.class, "Mineshaft");
