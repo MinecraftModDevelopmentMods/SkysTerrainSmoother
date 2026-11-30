@@ -397,7 +397,7 @@ public final class SmoothingEngine {
 
                 if (!blocked && replacement != null && TerrainSmootherConfig.groupEnabled(replacement.group) && (!replacement.grass || GrassSlabsApi.grassGenerationAllowed())
                         && (!replacement.mineralogy || SkysTerrainSmoother.mineralogy)
-                        && support.isSideSolid(world, placement.pos.down(), EnumFacing.UP)
+                        && supportsTransition(world, owner, placement.pos.down(), support)
                         && !support.getBlock().hasTileEntity(support)
                         && owner.getTileEntity(placement.pos, Chunk.EnumCreateEntityType.CHECK) == null
                         && !StructureProtection.contains(structures, placement.pos)
@@ -546,7 +546,7 @@ public final class SmoothingEngine {
                     boolean cave = floorY < surfaceY;
 
                     if (cave && !caveHeadroom(world, owner, support)
-                            || !lower.isSideSolid(world, support, EnumFacing.UP)
+                            || !supportsTransition(world, owner, support, lower)
                             || !SmoothingFoliage.canReplace(world, owner, target)
                             || lower.getBlock().hasTileEntity(lower)
                             || owner.getTileEntity(target, Chunk.EnumCreateEntityType.CHECK) != null
@@ -648,6 +648,14 @@ public final class SmoothingEngine {
         return true;
     }
 
+    private static boolean supportsTransition(World world, Chunk chunk, BlockPos pos, IBlockState state) {
+        // Forge treats translucent ice as non-solid. Its full face can support a piece on dry ground.
+        if (state.getBlock() == Blocks.ICE) {
+            return !chunk.getBlockState(pos.down()).getMaterial().isLiquid();
+        }
+        return state.isSideSolid(world, pos, EnumFacing.UP);
+    }
+
     private IBlockState transitionResult(World world, Chunk owner, BlockPos support,
             TerrainMaterial material, int cardinal, int diagonal, int level, boolean cave) {
         int mask = Footprint.mask(cardinal, diagonal, level);
@@ -729,7 +737,7 @@ public final class SmoothingEngine {
                 BlockPos lowerFloor = beside.down();
                 IBlockState below = neighbour.getBlockState(lowerFloor);
 
-                if (below.isFullCube() && below.isSideSolid(world, lowerFloor, EnumFacing.UP)
+                if (below.isFullCube() && supportsTransition(world, neighbour, lowerFloor, below)
                         && !below.getBlock().hasTileEntity(below)) {
                     edges |= 1 << direction;
                 }

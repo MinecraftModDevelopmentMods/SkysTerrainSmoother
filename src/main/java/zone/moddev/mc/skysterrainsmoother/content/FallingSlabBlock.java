@@ -19,9 +19,13 @@ import net.minecraft.world.*;
 /** Horizontal falling pieces retain their material and orientation in both gravity paths. */
 public abstract class FallingSlabBlock extends BlockFalling {
     protected FallingSlabBlock(String name, float hardness, SoundType sound) {
+        this("skysterrainsmoother", name, hardness, sound);
+    }
+
+    protected FallingSlabBlock(String namespace, String name, float hardness, SoundType sound) {
         super(Material.SAND);
-        setRegistryName("skysterrainsmoother", name);
-        setTranslationKey("skysterrainsmoother." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setHardness(hardness);
         setSoundType(sound);
         setLightOpacity(0);
