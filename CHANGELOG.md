@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3.110021
+
+- Smooth coarse dirt, podzol, mycelium, clay, coloured terracotta and ice on dry ground.
+
 ## 0.1.2.110021
 
 - Spread late terrain repairs over server ticks, and keep unfinished work across unloads and restarts.
