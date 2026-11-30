@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4.121012
+
+- Smooth more natural soils, rock, terracotta and ice. Coarse dirt smooths without the BoP add-on and keeps its saved slab IDs.
+
 ## 0.1.3.121012
 
 - Save unfinished terrain repairs so they can resume after a chunk unloads or the game restarts.
