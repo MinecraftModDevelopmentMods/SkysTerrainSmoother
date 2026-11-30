@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5.120011
+
+- Smooth more natural soils, rock, terracotta and ice. Coarse dirt smooths without the BoP add-on and keeps its saved slab IDs.
+
 ## 0.1.4.120011
 
 - Keep translated names and settings readable when building on Windows.
