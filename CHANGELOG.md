@@ -2,7 +2,7 @@
 
 ## 0.1.3.112021
 
-- Smooth coarse dirt, podzol, mycelium, clay, coloured terracotta and dry ice.
+- Smooth coarse dirt, podzol, mycelium, clay, coloured terracotta and ice on dry ground.
 
 ## 0.1.2.112021
 
