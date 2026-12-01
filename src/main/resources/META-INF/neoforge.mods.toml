@@ -31,7 +31,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="skysbuildingpieces"
 type="required"
-versionRange="[0.3.10.2601022,0.4)"
+versionRange="[0.3.12.2601022,0.4)"
 ordering="AFTER"
 side="BOTH"
 
