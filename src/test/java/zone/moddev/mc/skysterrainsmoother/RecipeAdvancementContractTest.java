@@ -17,8 +17,9 @@ class RecipeAdvancementContractTest {
             JsonObject entry = element.getAsJsonObject();
             String recipe = entry.get("recipe").getAsString();
             assertTrue(recipes.add(recipe), recipe);
-            assertEquals("skysterrainsmoother", entry.get("owner").getAsString());
-            Path path = Paths.get("build/resources/main/data/skysterrainsmoother/advancement/recipes",
+            String owner = entry.get("owner").getAsString();
+            assertEquals(recipe.split(":", 2)[0], owner);
+            Path path = Paths.get("build/resources/main/data", owner, "advancement/recipes",
                     recipe.split(":", 2)[1] + ".json");
             JsonObject advancement = new JsonParser().parse(read(path)).getAsJsonObject();
             assertFalse(advancement.has("parent"),
