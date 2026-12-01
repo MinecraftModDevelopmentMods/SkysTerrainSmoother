@@ -14,6 +14,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import zone.moddev.mc.skysgrassslabs.api.GrassSlabsApi;
+import zone.moddev.mc.skysterrainsmoother.content.CoarseDirtSlab;
 import zone.moddev.mc.skysterrainsmoother.config.TerrainSmootherConfig;
 import zone.moddev.mc.skysterrainsmoother.internal.BuiltInMaterials;
 import zone.moddev.mc.skysterrainsmoother.internal.MaterialCatalogue;
@@ -24,7 +25,7 @@ import zone.moddev.mc.skysterrainsmoother.internal.TerrainSmoothingFeature;
 public final class SkysTerrainSmoother {
     public static final String ID = "skysterrainsmoother";
     public static final String NAME = "Sky's Terrain Smoother";
-    public static final String VERSION = "0.1.4.2602002";
+    public static final String VERSION = "0.1.5.2602002";
     public static final Logger logger = LogManager.getLogger();
     public static final SmoothingEngine engine = new SmoothingEngine(MaterialCatalogue.instance());
     public static boolean enabled = true;
@@ -37,6 +38,8 @@ public final class SkysTerrainSmoother {
         modBus.addListener(this::setup);
         modBus.addListener(this::complete);
         TerrainSmoothingFeature.register(modBus);
+        modBus.addListener(CoarseDirtSlab::register);
+        modBus.addListener(CoarseDirtSlab::creativeTab);
         NeoForge.EVENT_BUS.register(engine);
         NeoForge.EVENT_BUS.addListener(this::beforeServer);
         NeoForge.EVENT_BUS.addListener(this::stopped);
